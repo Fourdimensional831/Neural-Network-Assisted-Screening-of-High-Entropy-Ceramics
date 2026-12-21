@@ -1,623 +1,186 @@
-%Version 3.1 December 2024
-% See section 11 of the User Manual for version history
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                                 %%
-%% Please do not use \input{...} to include other tex files.       %%
-%% Submit your LaTeX manuscript as one .tex document.              %%
-%%                                                                 %%
-%% All additional figures and files should be attached             %%
-%% separately and not embedded in the \TeX\ document itself.       %%
-%%                                                                 %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
-
-%%=======================================================%%
-%% to print line numbers in the margin use lineno option %%
-%%=======================================================%%
-
-%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%=========================================================================================%%
-%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
-%%=========================================================================================%%
-
-%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
-%%The option is available for: sn-basic.bst, sn-chicago.bst%  
- 
-%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
-%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
-%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
-%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
-%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
-%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
-%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
-%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
-
-%%%% Standard Packages
-%%<additional latex packages if required can be included here>
-
-\usepackage{graphicx}%
-\usepackage{multirow}%
-\usepackage{amsmath,amssymb,amsfonts}%
-\usepackage{amsthm}%
-\usepackage{mathrsfs}%
-\usepackage[title]{appendix}%
-\usepackage{xcolor}%
-\usepackage{textcomp}%
-\usepackage{manyfoot}%
-\usepackage{booktabs}%
-\usepackage{algorithm}%
-\usepackage{algorithmicx}%
-\usepackage{algpseudocode}%
-\usepackage{listings}%
-%%%%
-
-%%%%%=============================================================================%%%%
-%%%%  Remarks: This template is provided to aid authors with the preparation
-%%%%  of original research articles intended for submission to journals published 
-%%%%  by Springer Nature. The guidance has been prepared in partnership with 
-%%%%  production teams to conform to Springer Nature technical requirements. 
-%%%%  Editorial and presentation requirements differ among journal portfolios and 
-%%%%  research disciplines. You may find sections in this template are irrelevant 
-%%%%  to your work and are empowered to omit any such section if allowed by the 
-%%%%  journal you intend to submit to. The submission guidelines and policies 
-%%%%  of the journal take precedence. A detailed User Manual is available in the 
-%%%%  template package for technical guidance.
-%%%%%=============================================================================%%%%
-
-%% as per the requirement new theorem styles can be included as shown below
-\theoremstyle{thmstyleone}%
-\newtheorem{theorem}{Theorem}%  meant for continuous numbers
-%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
-%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
-\newtheorem{proposition}[theorem]{Proposition}% 
-%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
-
-\theoremstyle{thmstyletwo}%
-\newtheorem{example}{Example}%
-\newtheorem{remark}{Remark}%
-
-\theoremstyle{thmstylethree}%
-\newtheorem{definition}{Definition}%
-
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\newcommand{\target}{\mathrm{(Ag_{0.1}Sr_{0.2}Pb_{0.2}Na_{0.3}Bi_{0.1}La_{0.1})(Nb_{0.2}Ti_{0.8})O_3}}
 \raggedbottom
-%%\unnumbered% uncomment this for unnumbered level heads
-
 \begin{document}
-
-\title[Article Title]{Neural Network-Assisted Screening of High-Entropy Ceramics}
-
-%%=============================================================%%
-%% GivenName	-> \fnm{Joergen W.}
-%% Particle	-> \spfx{van der} -> surname prefix
-%% FamilyName	-> \sur{Ploeg}
-%% Suffix	-> \sfx{IV}
-%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
-%%  \sfx{IV}}\email{iauthor@gmail.com}
-%%=============================================================%%
-
-\author*[1,2]{\fnm{First} \sur{Author}}\email{iauthor@gmail.com}
-
-\author[2,3]{\fnm{Second} \sur{Author}}\email{iiauthor@gmail.com}
-\equalcont{These authors contributed equally to this work.}
-
-\author[1,2]{\fnm{Third} \sur{Author}}\email{iiiauthor@gmail.com}
-\equalcont{These authors contributed equally to this work.}
-
-\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{100190}, \state{State}, \country{Country}}}
-
-\affil[2]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{10587}, \state{State}, \country{Country}}}
-
-\affil[3]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{610101}, \state{State}, \country{Country}}}
-
-%%==================================%%
-%% Sample for unstructured abstract %%
-%%==================================%%
-
-\abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
-
-%%================================%%
-%% Sample for structured abstract %%
-%%================================%%
-
-% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
-
-\keywords{baby, Keyword2, Keyword3, Keyword4}
-
-%%\pacs[JEL Classification]{D8, H51}
-
-%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
-
+\title[Screening high-entropy perovskites]{Testing target recovery in neural network screening of high-entropy perovskites}
+\author{Research draft for author review}
+\abstract{Can a composition model recover a specified high-entropy perovskite from a short list of charge-balanced alternatives? We tested a six-cation A-site titanate--niobate using 6,713 task labels for 5,420 compositions. A site-aware attention ensemble combined perovskite formability, calculated stability and single-phase diffraction scores with ideal A-site mixing entropy. The target ranked eleventh among 50 compositions and 7,390th among 14,578 in a broader search. It outranked its Ag/Na exchange, which placed 34th in the smaller pool. However, every one of 21 Ag/Na exchange pairs favoured the composition with less Ag. Among eight compositions matched for B-site occupancy and A-site fraction multiset, the target placed first for each of five individual networks and second after averaging their outputs. These results locate a narrow region for comparison while leaving the original top-five criterion unmet. We propose six compositions that separate the effects of two isovalent substitutions in a prospective diffraction study.}
+\keywords{high-entropy ceramics, perovskites, compositional attention, phase formation, retrospective screening}
 \maketitle
 
-\section{Introduction}\label{sec1}
+\section{Introduction}
+A ceramic screen often has to discriminate between nominal formulas that satisfy exactly the same charge and mixing constraints. For example, exchanging the fractions of Ag and Na on the A site of a perovskite preserves both formal charge and ideal configurational entropy. A model that assigns the two compositions different priorities must therefore draw on information beyond those two descriptors. Whether that information is specific to the target is a separate experimental question.
 
-The Introduction section, of referenced text \cite{bib1} expands on the background of the work (some overlap with the Abstract is acceptable). The introduction should not include subheadings.
+A-site disorder has been explored in multication titanates \cite{Liu}, and chemical short-range order has been linked to energy storage in high-entropy relaxors \cite{Wei}. Ideal mixing entropy alone cannot resolve local order. Establishing entropy stabilization also requires evidence such as a reversible temperature-dependent phase transformation \cite{Rost}. Here we use the term high entropy to describe the nominal composition. We make no assumption of random occupancy in a synthesized specimen.
 
-Springer Nature does not impose a strict layout as standard however authors are advised to check the individual requirements for the journal they are planning to submit to as there may be journal-level preferences. When preparing your text please also be aware that some stylistic choices are not supported in full text XML (publication version), including coloured font. These will not be replicated in the typeset article if it is accepted. 
+Three different outcomes matter at the screening stage. A composition may be reported in the perovskite structure, lie close to a calculated convex hull or yield a single phase in a particular diffraction experiment. Geometric descriptors address the first question \cite{Bartel}. Perovskite datasets distinguish structural formability from calculated stability \cite{Talapatra,Li}, while recent studies of multication perovskites record experimental phase assignments \cite{Zhang,Tsubota}. Combining these sources allows a shared representation, but each outcome requires its own test.
 
-\section{Results}\label{sec2}
+We asked whether an existing project target,
+\begin{equation*}
+\target ,
+\end{equation*}
+would enter the first five places in a screen requiring all eight cations. The target motivated the element set and was known before analysis. This design tests retrospective recovery. To examine specificity, we widened the search, compared candidates with the same B site and exchanged A-site fractions between ions of equal nominal charge.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+\section{Results}
+\subsection{Predictive performance depends on the endpoint}
+The training set contained 5,420 distinct cation compositions and 6,713 composition--task observations (Table~\ref{tab:training}). Only 40 compositions supplied direct single-phase labels. Each had five equimolar A-site species and Ti as the sole B-site species. The target instead contains six A-site species at three fractions and a mixed B site. Neither A-site Ag nor B-site Nb occurred in the diffraction training set. Across all four tasks, no training composition contained both Ag and Pb on the A site.
 
-\section{This is an example for first level head---section head}\label{sec3}
-
-\subsection{This is an example for second level head---subsection head}\label{subsec2}
-
-\subsubsection{This is an example for third level head---subsubsection head}\label{subsubsec2}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. 
-
-\section{Equations}\label{sec4}
-
-Equations in \LaTeX\ can either be inline or on-a-line by itself (``display equations''). For
-inline equations use the \verb+$...$+ commands. E.g.: The equation
-$H\psi = E \psi$ is written via the command \verb+$H \psi = E \psi$+.
-
-For display equations (with auto generated equation numbers)
-one can use the equation or align environments:
-\begin{equation}
-\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
-\end{equation}
-where,
-\begin{align}
-D_\mu &=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
-F^a_{\mu\nu} &= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
-\end{align}
-Notice the use of \verb+\nonumber+ in the align environment at the end
-of each line, except the last, so as not to produce equation numbers on
-lines where no equation numbers are required. The \verb+\label{}+ command
-should only be used at the last line of an align environment where
-\verb+\nonumber+ is not used.
-\begin{equation}
-Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
-    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
-    + \frac{\ln(c_2/5)}{15} \right]
-\end{equation}
-The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
-\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
-and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
-respectively (refer Subsubsection~\ref{subsubsec2}).
-
-\section{Tables}\label{sec5}
-
-Tables can be inserted via the normal table and tabular environment. To put
-footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
-The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
-For the corresponding footnotemark use \verb+\footnotemark[...]+
-
-\begin{table}[h]
-\caption{Caption text}\label{tab1}%
-\begin{tabular}{@{}llll@{}}
+\begin{table}[htbp]
+\caption{Training observations after grouping and exclusions. A composition can contribute to multiple endpoints. The hull task has a continuous response.}\label{tab:training}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
 \toprule
-Column 1 & Column 2  & Column 3 & Column 4\\
+Endpoint & Observations & Positive & Source \\
 \midrule
-row 1    & data 1   & data 2  & data 3  \\
-row 2    & data 4   & data 5\footnotemark[1]  & data 6  \\
-row 3    & data 7   & data 8  & data 9\footnotemark[2]  \\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
-\end{table}
-
-\noindent
-The input format for the above table is as follows:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{table}[<placement-specifier>]
-\caption{<table-caption>}\label{<table-label>}%
-\begin{tabular}{@{}llll@{}}
-\toprule
-Column 1 & Column 2 & Column 3 & Column 4\\
-\midrule
-row 1 & data 1 & data 2	 & data 3 \\
-row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
-row 3 & data 7 & data 8	 & data 9\footnotemark[2]\\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. 
-This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.
-This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. 
-This is an example of table footnote.}
-\end{table}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-
-\begin{table}[h]
-\caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} & \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Project & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3  & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$\\
-Element 4  & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$\\
-\botrule
+Perovskite formability & 1,567 & 1,240 & Talapatra and Bartel \cite{Talapatra,Bartel}\\
+Calculated stability & 3,261 & 1,467 & Talapatra \cite{Talapatra}\\
+Energy above hull & 1,845 & --- & Li \cite{Li}\\
+Single-phase XRD & 40 & 24 & Tsubota, S1 \cite{Tsubota}\\
+\bottomrule
 \end{tabular*}
-\footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.}
-\footnotetext[2]{Example for a second table footnote.}
 \end{table}
 
-In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
+We first excluded all compositions containing B-site Ti or Nb from fitting. On the resulting formability test, 169 of 186 labels were positive. The attention ensemble achieved average precision (AP) of 0.987, although the constant training prior already gave 0.909. The ensemble's Brier score of 0.127 exceeded the prior's 0.101 and the logistic model's 0.045 (Fig.~\ref{fig:validation}). For calculated stability (93 positives among 207), attention achieved the lowest Brier score, 0.097, while logistic regression had the highest AP, 0.982 versus 0.949 for attention. On 175 held-out hull energies, extremely randomized trees had a lower mean absolute error than attention (38.6 versus 45.6 meV per atom).
 
-\begin{sidewaystable}
-\caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
-\begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Projectile & Energy	& $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 4 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-Element 5 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 6 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-\botrule
-\end{tabular*}
-\footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{This is an example of table footnote.}
-\end{sidewaystable}
-
-\section{Figures}\label{sec6}
-
-As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{figure}[<placement-specifier>]
+\begin{figure}[htbp]
 \centering
-\includegraphics{<eps-file>}
-\caption{<figure-caption>}\label{<figure-label>}
-\end{figure}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.9\textwidth]{fig.eps}
-\caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
+\includegraphics[width=\linewidth]{figures/fig1.pdf}
+\caption{\textbf{Performance on held-out compositions.} \textbf{a}, Average precision. \textbf{b}, Mean squared error of binary predictions (Brier score). Formation and stability use the Ti/Nb family exclusion. XRD uses the refitted model on two reserved sets, S2 from Tsubota et al. \cite{Tsubota} and data from Zhang et al. \cite{Zhang}. Vertical offsets distinguish methods. Each point summarizes one evaluation set. Attention uses the five-network GPU ensemble. The prior predicts the training prevalence.}\label{fig:validation}
 \end{figure}
 
-In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
+We next refitted on all training observations and tested the diffraction head on two disjoint sets. On S2 from the same study as the training labels \cite{Tsubota}, the ensemble identified six of seven positives and seven of nine negatives at a threshold of 0.5. On the cross-study set \cite{Zhang}, it identified four of eight positives and all five negatives. AP reached 0.884 and 0.920, respectively. Extremely randomized trees scored 0.909 on S2 and logistic regression scored 0.959 on the cross-study set. With so few observations, even one additional correctly classified positive changes sensitivity by 14.3 or 12.5 percentage points, respectively.
 
-For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
+\subsection{The target falls outside the five places available}
+Charge balance reduced 1,134 combinations of positive site fractions to 50 nominal formulas. The target (ID 12) has mean A- and B-site charges of $+1.8$ and $+4.2$ and ideal site entropies of $1.696R$ and $0.500R$. Its composite score of 0.686 placed it eleventh. The Ag/Na exchange (ID 43) scored 0.436 and placed 34th (Fig.~\ref{fig:ranks}). Entropy alone tied the target across positions 6--29. Combining just the three learned scores placed it thirteenth.
 
-\section{Algorithms, Program codes and Listings}\label{sec7}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2.pdf}
+\caption{\textbf{Target recovery across search spaces.} \textbf{a}, Fixed pool with all eight cations present. Green shading marks ranks 1--5. \textbf{b}, Expanded pool allowing additional A-site species and zero fractions. Lines connect paired compositions within a run. The first five rows show individual GPU networks. Blue shading identifies ensembles formed by averaging outputs before ranking. Numbers indicate GPU ensemble midranks, including the exchange tie at 9,812--9,814. IDs refer to the fixed pool throughout. Lower rank is better.}\label{fig:ranks}
+\end{figure}
 
-Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
+The five highest GPU scores all belonged to compositions with a Nb fraction of 0.1, a group containing 20 of the 50 candidates. The leading composition was
+\[
+\mathrm{(Ag_{0.1}Sr_{0.2}Pb_{0.1}Na_{0.3}Bi_{0.1}La_{0.2})(Nb_{0.1}Ti_{0.9})O_3}.
+\]
+Relative to the target, replacing 0.1 Pb with La compensates the reduction in Nb. The simultaneous changes prevent attribution of the score difference to Nb alone. Table~\ref{tab:short} gives the full shortlist.
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{algorithm}
-\caption{<alg-caption>}\label{<alg-label>}
-\begin{algorithmic}[1]
-. . .
-\end{algorithmic}
-\end{algorithm}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
+\begin{table}[htbp]
+\caption{Five highest GPU ensemble scores and the target. Site entries are tenths of the occupied site. IDs are enumeration indices. Both ranks use the same 50 candidates.}\label{tab:short}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{A site} & \multicolumn{2}{c}{B site} & & \multicolumn{2}{c}{Rank}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule(l){11-12}
+ID & Ag & Sr & Pb & Na & Bi & La & Nb & Ti & Score & GPU & CPU\\
+\midrule
+9  & 1 & 2 & 1 & 3 & 1 & 2 & 1 & 9 & 0.849 & 1 & 3\\
+15 & 1 & 3 & 2 & 2 & 1 & 1 & 1 & 9 & 0.824 & 2 & 1\\
+25 & 2 & 2 & 1 & 2 & 1 & 2 & 1 & 9 & 0.806 & 3 & 9\\
+16 & 1 & 4 & 1 & 2 & 1 & 1 & 1 & 9 & 0.768 & 4 & 4\\
+10 & 1 & 2 & 1 & 3 & 2 & 1 & 1 & 9 & 0.737 & 5 & 7--8\\
+\midrule
+12 & 1 & 2 & 2 & 3 & 1 & 1 & 2 & 8 & 0.686 & 11 & 6\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
+Two of the five GPU networks placed the target in the top five. Its individual ranks were 6, 2, 12, 3 and a tie at 10--11. An independently fitted CPU ensemble placed it sixth. Three candidates (9, 15 and 16) appeared in both shortlists. The Spearman correlation between ensemble scores was 0.885 across all 50 candidates.
 
-Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
+The expanded pool retained 48 of the original 50 formulas and added alternative A-site chemistries. The target ranked 7,390th among 14,578 on the GPU run and tied at 6,845--6,846 on the CPU run. Score correlation rose to 0.932. The target remained ahead of its Ag/Na exchange in every individual network on both platforms, even as its position relative to the rest of the expanded pool moved towards the middle.
 
-A fast exponentiation procedure:
+\subsection{Matching composition constraints changes the comparison}
+Of the 17 candidates with $\mathrm{Nb}_{0.2}\mathrm{Ti}_{0.8}$, the GPU ensemble put ID 12 third, behind IDs 14 and 30. Eight candidates also shared the target's A-site fraction multiset $\{0.3,0.2,0.2,0.1,0.1,0.1\}$. Within these eight, ID 12 placed first for every GPU seed, followed each time by ID 30. The ensemble reversed these two positions (Fig.~\ref{fig:controls}a). The CPU ensemble retained ID 12 in first place among the eight.
 
-\lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
-\begin{lstlisting}
-begin
-  for $i:=1$ to $10$ step $1$ do
-      expt($2,i$);  
-      newline() od                (*\textrm{Comments will be set flush to the right margin}*)
-where
-proc expt($x,n$) $\equiv$
-  $z:=1$;
-  do if $n=0$ then exit fi;
-     do if odd($n$) then exit fi;                 
-        comment: (*\textrm{This is a comment statement;}*)
-        $n:=n/2$; $x:=x*x$ od;
-     { $n>0$ };
-     $n:=n-1$; $z:=z*x$ od;
-  print($z$). 
-end
-\end{lstlisting}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3.pdf}
+\caption{\textbf{Matched rankings and isovalent exchanges.} \textbf{a}, Positions within eight compositions sharing B-site fractions and ideal A-site entropy. Colours darken towards first place. The final column ranks the ensemble. Each column preserves its original full-pool scores. \textbf{b}, Each point compares two formulas related by one exchange of unequal A-site fractions. The difference is the score at lower occupancy of the first named ion minus that at higher occupancy. The diamond marks one of 21 Ag/Na pairs. There are 17 Pb/Sr and 10 Bi/La pairs. The dashed line denotes equal differences across runs. Some points overlap.}\label{fig:controls}
+\end{figure}
 
-\begin{algorithm}
-\caption{Calculate $y = x^n$}\label{algo1}
-\begin{algorithmic}[1]
-\Require $n \geq 0 \vee x \neq 0$
-\Ensure $y = x^n$ 
-\State $y \Leftarrow 1$
-\If{$n < 0$}\label{algln2}
-        \State $X \Leftarrow 1 / x$
-        \State $N \Leftarrow -n$
-\Else
-        \State $X \Leftarrow x$
-        \State $N \Leftarrow n$
-\EndIf
-\While{$N \neq 0$}
-        \If{$N$ is even}
-            \State $X \Leftarrow X \times X$
-            \State $N \Leftarrow N / 2$
-        \Else[$N$ is odd]
-            \State $y \Leftarrow y \times X$
-            \State $N \Leftarrow N - 1$
-        \EndIf
-\EndWhile
-\end{algorithmic}
-\end{algorithm}
+The reversal follows from the order of aggregation. We first averaged network outputs for each task and then ranked the 50 compositions. The resulting formability, stability, diffraction and entropy ranks were $(29,8,11,17.5)$ for ID 12 and $(21,5,18,17.5)$ for ID 30. The latter gained eleven rank positions across formability and stability and lost seven on diffraction. The net advantage was $4/(4\times49)=0.0204$ in composite score. Averaging the five final ranks would have answered a different question.
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{minipage}{\hsize}%
-\lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
-%%% Start your code-block
-\begin{lstlisting}
-for i:=maxint to 0 do
-begin
-{ do nothing }
-end;
-Write('Case insensitive ');
-Write('Pascal keywords.');
-\end{lstlisting}
-\end{minipage}
+Small score differences contributed appreciably. All 50 GPU ensemble formability outputs and 20 diffraction outputs exceeded 0.99. For example, formability scores of 0.999583 and 0.999768 separated IDs 12 and 30 by eight places on that term. As a post hoc test, rounding the three model outputs to three decimals before ranking moved ID 12 to first place. Rounding to two decimals produced a tie at fourth to fifth. Removing formability, stability, diffraction or entropy individually placed ID 12 third, fifteenth, fifteenth or thirteenth. We retained the original full-precision result for the primary comparison.
 
-\section{Cross referencing}\label{sec8}
+\subsection{Exchange preferences extend beyond the target}
+For each of the 21 distinct Ag/Na pairs, the member with less Ag received the higher score in both ensembles (Fig.~\ref{fig:controls}b). The target's GPU advantage of 0.250 was close to the median of 0.235 across pairs. Both ensembles also favoured less Pb in all 17 Pb/Sr pairs and less Bi in all 10 Bi/La pairs. Each exchange preserves both site entropies and the B-site composition. The differences therefore originate in the learned terms. Several comparisons reuse the same formulas and all share the same ranking pool. The counts describe the screen and cannot be treated as independent experimental replicates.
 
-Environments such as figure, table, equation and align can have a label
-declared via the \verb+\label{#label}+ command. For figures and table
-environments use the \verb+\label{}+ command inside or just
-below the \verb+\caption{}+ command. You can then use the
-\verb+\ref{#label}+ command to cross-reference them. As an example, consider
-the label declared for Figure~\ref{fig1} which is
-\verb+\label{fig1}+. To cross-reference it, use the command 
-\verb+Figure \ref{fig1}+, for which it comes up as
-``Figure~\ref{fig1}''. 
+\section{Discussion}
+The target missed the five-place cutoff in both complete runs. The strongest case for testing it comes from a narrower comparison. With the B site and A-site fractions matched, only one competitor outranked it in the primary ensemble. Yet the exchange comparisons show why a single favourable control can be misleading. The preference for ID 12 over ID 43 recurred throughout the entire fixed pool wherever an Ag/Na exchange was possible. The result offers limited evidence for the specific combination of six A-site fractions.
 
-To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
+The apparent precision of the diffraction scores is particularly hard to justify outside the training domain. The nearest diffraction training composition differs from the target by 0.30 on the A site and 0.20 on the B site in total variation distance. Sharing a representation with larger structure and energy datasets cannot supply the missing experimental examples of Ag and Nb in this chemical environment. Moreover, the model has no processing variables with which to distinguish routes to the same nominal composition. A diffraction output near unity should therefore be read as a ranking input with unknown calibration for these candidates.
 
-\subsection{Details on reference citations}\label{subsec7}
+\begin{table}[htbp]
+\caption{Proposed six-composition experiment. Each formula shares $\mathrm{Bi}_{0.1}\mathrm{La}_{0.1}$ on the A site and $(\mathrm{Nb}_{0.2}\mathrm{Ti}_{0.8})\mathrm{O}_3$. The two blocks hold Sr and Pb fixed while Ag replaces Na. Ranks come from the full fixed pool. No experimental outcomes are assigned.}\label{tab:experiment}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ID & Ag & Na & Sr & Pb & $S_A/R$ & GPU rank & CPU rank\\
+\midrule
+12 (target) & 0.1&0.3&0.2&0.2&1.696&11&6\\
+28 & 0.2&0.2&0.2&0.2&1.748&14&11\\
+43 & 0.3&0.1&0.2&0.2&1.696&34&37\\
+\midrule
+14 & 0.1&0.3&0.3&0.1&1.643&7&5\\
+30 & 0.2&0.2&0.3&0.1&1.696&8&10\\
+44 & 0.3&0.1&0.3&0.1&1.643&22&35\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
+A prospective test could cross three Ag/Na ratios with two Sr/Pb ratios (Table~\ref{tab:experiment}). Comparing the two ends of each Ag/Na series preserves ideal mixing entropy. The intermediate composition tests whether the response changes monotonically even as entropy passes through a maximum. Both runs also favour ID 14 over ID 12, although ID 14 has lower mixing entropy. These comparisons keep the B site fixed and distinguish changes in one cation pair from simultaneous changes in both.
 
-Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
+We propose independently prepared batches in randomized order, a common processing schedule, quantitative verification of retained cation ratios and blinded powder diffraction analysis with a predefined secondary-phase detection limit. The primary comparison would measure the secondary-phase fraction for IDs 12 and 43, followed by IDs 14 and 44. Reversal of the ordering in the second series would challenge a transferable Ag/Na preference. If all samples fall below the detection limit, diffraction alone cannot resolve their ranking. IDs 9 and 15 provide separate high-ranking benchmarks if additional specimens are feasible. Dielectric loss, permittivity and breakdown performance require direct measurements under defined conditions.
 
-All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+\section{Methods}
+\subsection{Composition and label curation}
+We normalized each sublattice to unit occupancy and grouped rows by summed cation fractions across both sites, rounded to eight decimal places. This grouping prevented alternative site assignments from crossing data partitions. We rejected four rows with inconsistent formula and site counts, 226 records from groups with conflicting site assignments and six rows with conflicting labels within a task. Consistent duplicate labels contributed once per composition and task. The analysis used literature-derived experimental and computational data only. No simulated labels or dielectric measurements entered these fits.
 
-\section{Examples for theorem like environments}\label{sec10}
+For formability we combined experimental structure assignments from Talapatra et al. \cite{Talapatra} and the oxide subsets of Bartel et al. \cite{Bartel} (S1 and S4). The stability label required a calculated energy above hull of at most 0.05 eV per atom in the Talapatra compilation. A separate regression task used the median hull energy at each composition in the Li dataset \cite{Li}. The diffraction task used the reported single-phase assignments in S1 of Tsubota et al. \cite{Tsubota}. We reserved S2 from that study across all tasks. Of 17 candidate records from Zhang et al. \cite{Zhang}, two had ambiguous text and table assignments and two overlapped training compositions. The remaining 13 formed the cross-study test.
 
-For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
+\subsection{Search spaces and charge constraints}
+For nominal fully occupied $\mathrm{ABO}_3$ we assigned charges of $+1$ to Ag and Na, $+2$ to Sr and Pb, $+3$ to Bi and La, $+4$ to Ti and $+5$ to Nb. Oxygen was assigned $-2$. For the fixed search, all cations were required in increments of 0.1. There were $\binom{9}{5}=126$ positive A-site partitions and nine positive B-site partitions. In terms of site fractions $x$, charge neutrality fixes
+\begin{equation}
+ x_{\mathrm{Nb}}=x_{\mathrm{Ag}}+x_{\mathrm{Na}}-x_{\mathrm{Bi}}-x_{\mathrm{La}},
+ \qquad x_{\mathrm{Ti}}=1-x_{\mathrm{Nb}} .
+\end{equation}
+We enumerated integer tenths and kept solutions satisfying the site constraints. We computed ideal entropy on each site $s$ as $S_s/R=-\sum_{i:x_i>0}x_i\ln x_i$, with gas constant $R$.
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{tabular}{|l|p{19pc}|}
-\hline
-\verb+thmstyleone+ & Numbered, theorem head in bold font and theorem text in italic style \\\hline
-\verb+thmstyletwo+ & Numbered, theorem head in roman font and theorem text in italic style \\\hline
-\verb+thmstylethree+ & Numbered, theorem head in bold font and theorem text in roman style \\\hline
-\end{tabular}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
+The expanded search added $\mathrm{Ba}^{2+}$, $\mathrm{Ca}^{2+}$ and $\mathrm{K}^{+}$ to the A site, allowed zero fractions on both sites and required $S_A/R\geq1.5$. This threshold was a search choice. Only the expanded pool used it. Removing 14 compositions already represented in the input records left 14,578 of 14,592 neutral candidates meeting that threshold. No fixed candidate overlapped the input records. We assumed neither vacancies nor changes in formal valence.
 
-For mathematics journals, theorem styles can be included as shown in the following examples:
+\subsection{Multitask network and training}
+Following the compositional attention approach of Wang et al. \cite{Wang}, we trained a custom model from scratch. Each occupied species contributed a token comprising learned element and site embeddings plus a projected vector. Its features were scaled atomic number, period and group, and the seven terms $f$, $f^2$, $\sqrt{f}$, $\sin(\pi f)$, $\cos(\pi f)$, $\sin(2\pi f)$ and $\cos(2\pi f)$ for site fraction $f$. Scaling divisors were 100, 7 and 18, respectively, for the elemental features. We assigned the f block to group 3. A two-layer projection with a SiLU activation mapped these inputs to width 48.
 
-\begin{theorem}[Theorem subhead]\label{thm1}
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. 
-\end{theorem}
+Two pre-normalized transformer layers each used four attention heads, a 144-unit feed-forward layer, GELU activation and dropout of 0.12. We masked padding and omitted positional encoding. After layer normalization we pooled by fraction separately for each site and concatenated the two vectors. Each task head used a 48-unit hidden layer with SiLU and dropout followed by a scalar output. Neither the target identity nor distance to the target entered the network or the scoring function.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+Each update sampled 64 observations with replacement per active task. We averaged the three binary cross-entropy losses on logits and the smooth L1 regression loss with equal weight over active tasks. Hull labels $y$ in meV per atom were transformed as $[\ln(1+y)-4]/2$. We inverted this transform for predictions and clipped negative energies to zero. AdamW used weight decay 0.01 and cosine annealing from 0.002 to 0.0002 over 32 epochs of 24 steps. We clipped the gradient norm at 1. The seeds were 17, 53, 101, 167 and 223. We used the final epoch without tuning on external outcomes.
 
-\begin{proposition}
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-\end{proposition}
+\subsection{Evaluation and reproducibility}
+To probe extrapolation across chemistry \cite{Meredig}, we excluded groups containing either Ti or Nb on the B site from every training task in the first fit. This left no active diffraction examples. We evaluated the other three endpoints on the excluded families. A separate fit used the complete training set for the reserved diffraction tests and both candidate pools. For each candidate, we selected the closest diffraction training composition by minimizing $d_A+d_B$, where $d_s=\frac12\sum_i |x_{i,s}-x'_{i,s}|$.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+We compared the network with the task mean, seven nearest neighbours using Manhattan distance, standardized logistic regression ($C=0.1$) or ridge regression ($\alpha=10$), and 128 extremely randomized trees \cite{Trees} with minimum leaf size two. Baselines used site fractions, site entropies and fraction-weighted means and variances of the elemental features. We report AP as precision weighted by recall increments, Brier score as the mean squared difference from binary labels, and mean absolute error in original energy units. Test sizes refer to compositions. Repeated training seeds measure variability conditional on the data split.
 
-\begin{example}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{example}
+We selected the full NVIDIA L20 run (PyTorch 2.6.0, CUDA 12.4) as the primary analysis for this report and used the full CPU run (PyTorch 2.16.0, two threads) as a reproducibility check. The two used matching input bundles, model code, protocol and seeds. Device and software version varied together, so the comparison cannot isolate a hardware effect. We verified the recorded file hashes and recomputed the evaluation metrics and ensemble ranks from saved predictions.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+\subsection{Ranking and secondary analyses}
+Within a pool of $N$ formulas we averaged sigmoid outputs over seeds separately for each classification task. For candidate $i$ let $r_{ij}$ denote its descending midrank for criterion $j$ among formability, stability, single-phase XRD and $S_A/R$. The composite score was
+\begin{equation}
+ Q_i=\frac{1}{4}\sum_{j=1}^{4}\frac{N-r_{ij}}{N-1}.
+\end{equation}
+The weighting expresses a screening preference. We excluded the hull regression output to avoid assigning a second term to calculated stability. We ranked $Q_i$ in descending order, rounding the composite to eleven decimals for tie detection and reporting all occupied positions. The workflow identified the target by composition after scoring. We repeated the calculation for individual networks. For one specified candidate, a uniform draw of five distinct formulas from 50 would include it with probability 0.10. A single target cannot establish a general discovery rate.
 
-\begin{remark}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{remark}
+The matched subsets preserve full-pool scores and restrict only the comparison set. For each isovalent exchange we swapped unequal fractions, retained all other occupancies and counted each unordered pair once. The exhaustive exchange analysis, matched comparisons and sensitivity tests are exploratory. We did not use them to redefine success.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{definition}[Definition sub head]
-Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
-\end{definition}
-
-Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
-
-\begin{proof}
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
-
-\noindent
-For a quote environment, use \verb+\begin{quote}...\end{quote}+
-\begin{quote}
-Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
-convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
-\end{quote}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
-
-\section{Methods}\label{sec11}
-
-Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
-
-\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
-
-\begin{enumerate}[1.]
-\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
-
-\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
-
-\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
-\end{enumerate}
-
-If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
-
-\section{Discussion}\label{sec12}
-
-Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
-
-\section{Conclusion}\label{sec13}
-
-Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
-
-In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
+\section{Conclusion}
+The ensemble placed the target outside the first five candidates in both runs. Its stronger position among closely matched formulas justifies testing it alongside direct controls. The six proposed compositions allow an experimental check of whether the Ag/Na trend survives a change in Sr/Pb balance. Such evidence would address the main uncertainty left by the screen, namely whether a consistent ordering of model scores translates into measurable differences in phase purity.
 
 \backmatter
+\section*{Data and code availability}
+The underlying studies are cited with each endpoint. This draft contains the ranked shortlist and proposed comparisons. The curated inputs, training code, predictions and checkpoints remain in the project archive. A public release and redistribution permissions for source data have yet to be determined.
 
-\bmhead{Supplementary information}
+\section*{Draft declarations}
+Author names, affiliations, contributions, funding and competing interests await confirmation. Codex assisted with computational checks, figure preparation and drafting using scientific workflow guidance \cite{Kassis}. The authors should verify the analysis, source assignments and wording before submission.
 
-If your article has accompanying supplementary file/s please state so here. 
-
-Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\bmhead{Acknowledgements}
-
-Acknowledgements are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\section*{Declarations}
-
-Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
-
-\begin{itemize}
-\item Funding
-\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
-\item Ethics approval and consent to participate
-\item Consent for publication
-\item Data availability 
-\item Materials availability
-\item Code availability 
-\item Author contribution
-\end{itemize}
-
-\noindent
-If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
-
-%%===================================================%%
-%% For presentation purpose, we have included        %%
-%% \bigskip command. Please ignore this.             %%
-%%===================================================%%
-\bigskip
-\begin{flushleft}%
-Editorial Policies for:
-
-\bigskip\noindent
-Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
-
-\bigskip\noindent
-Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
-
-\bigskip\noindent
-\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
-
-\bigskip\noindent
-BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
-\end{flushleft}
-
-\begin{appendices}
-
-\section{Section title of first appendix}\label{secA1}
-
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
-
-%%=============================================%%
-%% For submissions to Nature Portfolio Journals %%
-%% please use the heading ``Extended Data''.   %%
-%%=============================================%%
-
-%%=============================================================%%
-%% Sample for another appendix section			       %%
-%%=============================================================%%
-
-%% \section{Example of another appendix section}\label{secA2}%
-%% Appendices may be used for helpful, supporting or essential material that would otherwise 
-%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
-%% tables and equations etc.
-
-\end{appendices}
-
-%%===========================================================================================%%
-%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
-%% system, please include the references within the manuscript file itself. You may do this  %%
-%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
-%% file, and delete the associated \verb+\bibliography+ commands.                            %%
-%%===========================================================================================%%
-
-\bibliography{sn-bibliography}% common bib file
-%% if required, the content of .bbl file can be included here once bbl is generated
-%%\input sn-article.bbl
-
+\bibliography{sn-bibliography}
 \end{document}
